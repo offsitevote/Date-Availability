@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEER WECC/CAISO Q3 2026 — Round 1: Choose Your Preferred Dates</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#F9F7F4;color:#1C2B3A;}
+.hero{background:#1C2B3A;color:#fff;text-align:center;padding:52px 24px 44px;}
+.hero-eye{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#C8893C;margin-bottom:12px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,42px);font-weight:900;margin-bottom:10px;line-height:1.2;}
+.hero-sub{font-size:14px;opacity:.75;max-width:500px;margin:0 auto 24px;line-height:1.7;}
+.hero-pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.hp{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:5px 14px;font-size:12px;color:rgba(255,255,255,.8);}
+.how{background:#fff;border-bottom:1px solid #E2D9CE;padding:16px 24px;text-align:center;font-size:13px;color:#6B5F52;line-height:1.6;}
+.how strong{color:#1C2B3A;}
+.main{max-width:860px;margin:0 auto;padding:36px 20px 60px;}
+.rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:32px;}
+.round-pill{background:#fff;border:1px solid #E2D9CE;border-radius:12px;padding:12px 14px;text-align:center;}
+.round-pill.active{background:#1C2B3A;border-color:#1C2B3A;}
+.rp-num{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;}
+.active .rp-num{color:#C8893C;}
+.rp-num{color:#8A7B6C;}
+.rp-title{font-size:12px;font-weight:500;}
+.active .rp-title{color:#fff;}
+.rp-title{color:#1C2B3A;}
+.rp-dead{font-size:10px;margin-top:2px;}
+.active .rp-dead{color:rgba(255,255,255,.6);}
+.rp-dead{color:#8A7B6C;}
+
+/* DATE CARDS */
+.dates-grid{display:grid;gap:12px;}
+.date-card{background:#fff;border-radius:16px;border:2px solid #E8DDD0;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.date-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.09);}
+.date-card.choice-1{border-color:#2D5C3F;box-shadow:0 0 0 3px rgba(45,92,63,.15);background:#EBF5EE;}
+.date-card.choice-2{border-color:#C8A800;box-shadow:0 0 0 3px rgba(200,168,0,.15);background:#FFFDE7;}
+.date-card.no-work{border-color:#E24B4A;background:#FFF5F5;}
+.cb.cbx{border-color:#E8BCBC;color:#C0392B;}
+.cb.cbx.active{background:#E24B4A;border-color:#E24B4A;color:#fff;}
+.dc-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:16px 18px;}
+.choice-btns{display:flex;flex-direction:column;gap:5px;flex-shrink:0;}
+.cb{font-size:10px;font-weight:600;padding:4px 9px;border-radius:100px;border:1.5px solid #C0B4A8;background:#fff;cursor:pointer;color:#8A7B6C;transition:all .15s;font-family:'DM Sans',sans-serif;letter-spacing:.03em;}
+.cb1.active{background:#2D5C3F;border-color:#2D5C3F;color:#fff;}
+.cb2.active{background:#F9C800;border-color:#C8A800;color:#5A4800;}
+.dc-dates{}
+.dc-month{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#8A7B6C;margin-bottom:3px;}
+.dc-range{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#1C2B3A;margin-bottom:2px;}
+.dc-days{font-size:12px;color:#8A7B6C;}
+.dc-badge{padding:4px 12px;border-radius:100px;font-size:11px;font-weight:500;text-align:right;white-space:nowrap;align-self:center;}
+.badge-aug{background:#FDF3E7;color:#C8893C;border:1px solid #F5E8D2;}
+.badge-sep{background:#EBF5EE;color:#2D5C3F;border:1px solid #D4EAD9;}
+.badge-note{background:#EAF4FB;color:#1A5F8A;border:1px solid #D6EBF5;}
+.dc-schedule{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#F0EBE3;border-top:1px solid #F0EBE3;}
+.ds-day{background:#fff;padding:10px 12px;}
+.ds-day:first-child{border-radius:0;}
+.ds-name{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#8A7B6C;margin-bottom:4px;}
+.ds-date{font-size:13px;font-weight:500;color:#1C2B3A;margin-bottom:3px;}
+.ds-desc{font-size:11px;color:#8A7B6C;line-height:1.4;}
+.ds-day.highlight .ds-name{color:#C8893C;}
+.ds-day.highlight .ds-date{color:#C8893C;}
+.dc-notes{padding:10px 18px;background:#FAFAF8;border-top:1px solid #F0EBE3;font-size:11px;color:#8A7B6C;line-height:1.5;}
+.dc-notes strong{color:#1C2B3A;}
+
+/* SUMMARY */
+.summary{background:#1C2B3A;color:#fff;border-radius:16px;padding:24px;margin-top:28px;display:none;}
+.summary.visible{display:block;}
+.sum-title{font-family:'Playfair Display',serif;font-size:17px;color:#C8893C;margin-bottom:14px;}
+.sum-row{display:flex;gap:10px;margin-bottom:8px;font-size:13px;}
+.sum-lbl{opacity:.55;min-width:110px;}
+.sum-val{font-weight:500;}
+.submit-btn{margin-top:18px;background:#C8893C;color:#fff;border:none;padding:13px 32px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .15s;}
+.submit-btn:hover{opacity:.85;}
+#voteSuccess{display:none;margin-top:14px;background:rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;font-size:13px;}
+#voteError{display:none;margin-top:14px;background:rgba(255,80,80,.2);border-radius:10px;padding:12px 16px;font-size:13px;}
+.vote-note{text-align:center;margin-top:24px;font-size:13px;color:#8A7B6C;}
+.vote-note strong{color:#1C2B3A;}
+@media(max-width:600px){
+  .rounds{grid-template-columns:1fr;}
+  .dc-schedule{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eye">NEER WECC/CAISO Interconnection Team</div>
+  <h1>Q3 2026 Team Offsite<br>Round 1 — Choose Your Preferred Dates</h1>
+  <p class="hero-sub">Help us find the best dates that work for the team. Select your 1st and 2nd choice from the options below. Dates span Monday arrival through Thursday departure.</p>
+  <div class="hero-pills">
+    <span class="hp">📅 August or September 2026</span>
+    <span class="hp">Mon–Thu · 4 nights</span>
+    <span class="hp">🗳 Deadline: July 6, 2026</span>
+  </div>
+</div>
+
+<div class="how"><strong>Three rounds total:</strong> Round 1 = Dates (you are here) · Round 2 = Destination · Round 3 = Activities &amp; Restaurants. Questions? Contact <strong>Josh</strong>.</div>
+
+<div class="main">
+
+  <!-- ROUND TRACKER -->
+  <div class="rounds">
+    <div class="round-pill active">
+      <div class="rp-num">Round 1 — Active</div>
+      <div class="rp-title">📅 Preferred Dates</div>
+      <div class="rp-dead">Deadline: July 6, 2026</div>
+    </div>
+    <div class="round-pill">
+      <div class="rp-num">Round 2 — Coming Soon</div>
+      <div class="rp-title">📍 Destination Vote</div>
+      <div class="rp-dead">Jackson Hole · Portland · La Jolla</div>
+    </div>
+    <div class="round-pill">
+      <div class="rp-num">Round 3 — Coming Soon</div>
+      <div class="rp-title">🎯 Activities &amp; Restaurants</div>
+      <div class="rp-dead">Based on winning destination</div>
+    </div>
+  </div>
+
+  <div class="dates-grid">
+
+    <!-- DATE 2: Aug 17-20 -->
+    <div class="date-card" id="d2">
+      <div class="dc-top">
+        <div class="choice-btns">
+          <button class="cb cb1" onclick="pick('d2',1)">1st</button>
+          <button class="cb cb2" onclick="pick('d2',2)">2nd</button>
+        
+          <button class="cb cbx" onclick="pickNo('d2')">✕ No</button>
+        </div>
+        <div class="dc-dates">
+          <div class="dc-month">August 2026</div>
+          <div class="dc-range">August 17 – 20</div>
+          <div class="dc-days">Monday · Tuesday · Wednesday · Thursday</div>
+        </div>
+        <div class="dc-badge badge-note">August · Week 3</div>
+      </div>
+      <div class="dc-schedule">
+        <div class="ds-day"><div class="ds-name">Mon</div><div class="ds-date">Aug 17</div><div class="ds-desc">Fly in · arrive · settle in</div></div>
+        <div class="ds-day highlight"><div class="ds-name">Tue</div><div class="ds-date">Aug 18</div><div class="ds-desc">Team meeting</div></div>
+        <div class="ds-day"><div class="ds-name">Wed</div><div class="ds-date">Aug 19</div><div class="ds-desc">Wednesday activity</div></div>
+        <div class="ds-day"><div class="ds-name">Thu</div><div class="ds-date">Aug 20</div><div class="ds-desc">Fly home</div></div>
+      </div>
+      <div class="dc-notes"><strong>Originally planned date</strong> · Jackson Hole Rodeo runs Wed nights · Grand Teton Music Festival at peak</div>
+    </div>
+
+    <!-- DATE 3: Aug 24-27 -->
+    <div class="date-card" id="d3">
+      <div class="dc-top">
+        <div class="choice-btns">
+          <button class="cb cb1" onclick="pick('d3',1)">1st</button>
+          <button class="cb cb2" onclick="pick('d3',2)">2nd</button>
+        
+          <button class="cb cbx" onclick="pickNo('d3')">✕ No</button>
+        </div>
+        <div class="dc-dates">
+          <div class="dc-month">August 2026</div>
+          <div class="dc-range">August 24 – 27</div>
+          <div class="dc-days">Monday · Tuesday · Wednesday · Thursday</div>
+        </div>
+        <div class="dc-badge badge-aug">August · Week 4</div>
+      </div>
+      <div class="dc-schedule">
+        <div class="ds-day"><div class="ds-name">Mon</div><div class="ds-date">Aug 24</div><div class="ds-desc">Fly in · arrive · settle in</div></div>
+        <div class="ds-day highlight"><div class="ds-name">Tue</div><div class="ds-date">Aug 25</div><div class="ds-desc">Team meeting</div></div>
+        <div class="ds-day"><div class="ds-name">Wed</div><div class="ds-date">Aug 26</div><div class="ds-desc">Wednesday activity</div></div>
+        <div class="ds-day"><div class="ds-name">Thu</div><div class="ds-date">Aug 27</div><div class="ds-desc">Fly home</div></div>
+      </div>
+      <div class="dc-notes">Late August · slightly smaller crowds · JH Rodeo still running · blue whale season in full swing for La Jolla</div>
+    </div>
+
+    <!-- DATE: Aug 31 - Sep 3 -->
+    <div class="date-card" id="d35">
+      <div class="dc-top">
+        <div class="choice-btns">
+          <button class="cb cb1" onclick="pick('d35',1)">1st</button>
+          <button class="cb cb2" onclick="pick('d35',2)">2nd</button>
+        
+          <button class="cb cbx" onclick="pickNo('d35')">✕ No</button>
+        </div>
+        <div class="dc-dates">
+          <div class="dc-month">August / September 2026</div>
+          <div class="dc-range">August 31 – September 3</div>
+          <div class="dc-days">Monday · Tuesday · Wednesday · Thursday</div>
+        </div>
+        <div class="dc-badge badge-sep">Sep · Week 1</div>
+      </div>
+      <div class="dc-schedule">
+        <div class="ds-day"><div class="ds-name">Mon</div><div class="ds-date">Aug 31</div><div class="ds-desc">Fly in · arrive · settle in</div></div>
+        <div class="ds-day highlight"><div class="ds-name">Tue</div><div class="ds-date">Sep 1</div><div class="ds-desc">Team meeting</div></div>
+        <div class="ds-day"><div class="ds-name">Wed</div><div class="ds-date">Sep 2</div><div class="ds-desc">Wednesday activity</div></div>
+        <div class="ds-day"><div class="ds-name">Thu</div><div class="ds-date">Sep 3</div><div class="ds-desc">Fly home</div></div>
+      </div>
+      <div class="dc-notes">First days of September · last week of summer · all activities still fully running · ahead of Labor Day weekend</div>
+    </div>
+
+    <!-- DATE 5: Sep 14-17 -->
+    <div class="date-card" id="d5">
+      <div class="dc-top">
+        <div class="choice-btns">
+          <button class="cb cb1" onclick="pick('d5',1)">1st</button>
+          <button class="cb cb2" onclick="pick('d5',2)">2nd</button>
+        
+          <button class="cb cbx" onclick="pickNo('d5')">✕ No</button>
+        </div>
+        <div class="dc-dates">
+          <div class="dc-month">September 2026</div>
+          <div class="dc-range">September 14 – 17</div>
+          <div class="dc-days">Monday · Tuesday · Wednesday · Thursday</div>
+        </div>
+        <div class="dc-badge badge-sep">September · Week 3</div>
+      </div>
+      <div class="dc-schedule">
+        <div class="ds-day"><div class="ds-name">Mon</div><div class="ds-date">Sep 14</div><div class="ds-desc">Fly in · arrive · settle in</div></div>
+        <div class="ds-day highlight"><div class="ds-name">Tue</div><div class="ds-date">Sep 15</div><div class="ds-desc">Team meeting</div></div>
+        <div class="ds-day"><div class="ds-name">Wed</div><div class="ds-date">Sep 16</div><div class="ds-desc">Wednesday activity</div></div>
+        <div class="ds-day"><div class="ds-name">Thu</div><div class="ds-date">Sep 17</div><div class="ds-desc">Fly home</div></div>
+      </div>
+      <div class="dc-notes">Mid-September · elk rut peak in Jackson Hole · ideal hiking weather · La Jolla still warm and sunny · Portland fall foliage begins</div>
+    </div>
+
+    <!-- DATE 6: Sep 21-24 -->
+    <div class="date-card" id="d6">
+      <div class="dc-top">
+        <div class="choice-btns">
+          <button class="cb cb1" onclick="pick('d6',1)">1st</button>
+          <button class="cb cb2" onclick="pick('d6',2)">2nd</button>
+        
+          <button class="cb cbx" onclick="pickNo('d6')">✕ No</button>
+        </div>
+        <div class="dc-dates">
+          <div class="dc-month">September 2026</div>
+          <div class="dc-range">September 21 – 24</div>
+          <div class="dc-days">Monday · Tuesday · Wednesday · Thursday</div>
+        </div>
+        <div class="dc-badge badge-sep">September · Week 4</div>
+      </div>
+      <div class="dc-schedule">
+        <div class="ds-day"><div class="ds-name">Mon</div><div class="ds-date">Sep 21</div><div class="ds-desc">Fly in · arrive · settle in</div></div>
+        <div class="ds-day highlight"><div class="ds-name">Tue</div><div class="ds-date">Sep 22</div><div class="ds-desc">Team meeting</div></div>
+        <div class="ds-day"><div class="ds-name">Wed</div><div class="ds-date">Sep 23</div><div class="ds-desc">Wednesday activity</div></div>
+        <div class="ds-day"><div class="ds-name">Thu</div><div class="ds-date">Sep 24</div><div class="ds-desc">Fly home</div></div>
+      </div>
+      <div class="dc-notes">Late September · elk rut in full swing for Jackson Hole · fall colors beginning · cooler temps at all destinations · La Jolla still warm</div>
+    </div>
+
+  </div><!-- end dates-grid -->
+
+  <form id="voteForm" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="aac5d853-e40b-4b87-ac15-215e265c4252">
+    <input type="hidden" name="subject" value="NEER Q3 2026 Offsite — Round 1 Date Vote">
+    <input type="hidden" name="from_name" value="Team Vote (Anonymous)">
+    <input type="hidden" name="redirect" value="false">
+    <input type="hidden" id="f-d1" name="Date 1st Choice" value="">
+    <input type="hidden" id="f-d2" name="Date 2nd Choice" value="">
+    <input type="hidden" id="f-no" name="Dates That Wont Work" value="">
+  </form>
+
+  <div class="summary" id="summary">
+    <div class="sum-title">Your selections</div>
+    <div class="sum-row"><div class="sum-lbl">1st choice</div><div class="sum-val" id="s-d1">—</div></div>
+    <div class="sum-row"><div class="sum-lbl">2nd choice</div><div class="sum-val" id="s-d2">—</div></div>
+    <div class="sum-row" id="row-no" style="display:none;"><div class="sum-lbl" style="color:#E88;"> Won't work</div><div class="sum-val sum-wed" id="s-no" style="color:#E88;">—</div></div>
+    <button class="submit-btn" onclick="submitVote()" id="submitBtn">Submit My Vote →</button>
+    <div id="voteSuccess">✅ Vote submitted anonymously. Thank you — Round 2 (destination vote) will be sent shortly after the deadline.</div>
+    <div id="voteError">⚠️ Submission failed. Please email your date preferences directly to Josh.</div>
+  </div>
+
+  <div class="vote-note">Anonymous voting · No names or identifying information collected · Deadline <strong>July 6, 2026</strong> · Questions? Contact <strong>Josh</strong></div>
+
+</div>
+
+<script>
+let sel1=null, sel2=null, selNo=[];
+const labels={
+  d2:'August 17–20, 2026',
+  d3:'August 24–27, 2026',
+  d35:'August 31 – September 3, 2026',
+  d5:'September 14–17, 2026',
+  d6:'September 21–24, 2026'
+};
+
+function pickNo(id){
+  const card=document.getElementById(id);
+  const btn=card.querySelector('.cbx');
+  if(selNo.includes(id)){
+    // deselect
+    selNo=selNo.filter(x=>x!==id);
+    card.classList.remove('no-work');
+    if(btn)btn.classList.remove('active');
+  }else{
+    // select — also clear 1st/2nd if this date was selected
+    if(sel1===id){sel1=null;clearBtn(id,1);card.classList.remove('choice-1');}
+    if(sel2===id){sel2=null;clearBtn(id,2);card.classList.remove('choice-2');}
+    selNo.push(id);
+    card.classList.add('no-work');
+    if(btn)btn.classList.add('active');
+  }
+  update();
+}
+
+function pick(id,choice){
+  if(choice===1){
+    if(sel2===id){sel2=null;clearBtn(id,2);}
+    if(sel1){clearBtn(sel1,1);document.getElementById(sel1).classList.remove('choice-1');}
+    if(sel1===id){sel1=null;}
+    else{
+      if(selNo.includes(id)){selNo=selNo.filter(x=>x!==id);document.getElementById(id).classList.remove('no-work');const bx=document.getElementById(id).querySelector('.cbx');if(bx)bx.classList.remove('active');}
+      sel1=id;setBtn(id,1);document.getElementById(id).classList.add('choice-1');
+    }
+  }else{
+    if(sel1===id){sel1=null;clearBtn(id,1);document.getElementById(id).classList.remove('choice-1');}
+    if(sel2){clearBtn(sel2,2);document.getElementById(sel2).classList.remove('choice-2');}
+    if(sel2===id){sel2=null;}
+    else{
+      // clear no-work if picking as 2nd
+      if(selNo.includes(id)){selNo=selNo.filter(x=>x!==id);document.getElementById(id).classList.remove('no-work');const bx=document.getElementById(id).querySelector('.cbx');if(bx)bx.classList.remove('active');}
+      sel2=id;setBtn(id,2);document.getElementById(id).classList.add('choice-2');
+    }
+  }
+  update();
+}
+function setBtn(id,n){const btn=document.getElementById(id).querySelectorAll('.cb')[n-1];if(btn)btn.classList.add('active');}
+function clearBtn(id,n){const btn=document.getElementById(id).querySelectorAll('.cb')[n-1];if(btn)btn.classList.remove('active');}
+function update(){
+  document.getElementById('s-d1').textContent=sel1?labels[sel1]:'—';
+  document.getElementById('s-d2').textContent=sel2?labels[sel2]:'—';
+  document.getElementById('f-d1').value=sel1?labels[sel1]:'';
+  document.getElementById('f-d2').value=sel2?labels[sel2]:'';
+  const noNames=selNo.map(x=>labels[x]);
+  const noEl=document.getElementById('s-no');
+  const noRow=document.getElementById('row-no');
+  const fno=document.getElementById('f-no');
+  if(noEl) noEl.innerHTML=noNames.length?noNames.map(x=>`<span>${x}</span>`).join(''):'—';
+  if(noRow) noRow.style.display=noNames.length?'':'none';
+  if(fno) fno.value=noNames.join(', ');
+  if(sel1||sel2||selNo.length) document.getElementById('summary').classList.add('visible');
+}
+function submitVote(){
+  if(!sel1){alert('Please select at least a 1st choice date.');return;}
+  document.getElementById('voteForm').submit();
+}
+</script>
+</body>
+</html>
